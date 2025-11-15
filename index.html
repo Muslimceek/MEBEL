@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Mebel - Premium Mebel Dunyosi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Premium Gradient */
+        .premium-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+        }
+        
+        /* Hero Section Animation */
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+        
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Fade In Up Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        /* Card Hover Effects */
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .product-card:hover::before {
+            left: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        /* Parallax Effect */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Counter Animation */
+        .counter {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Navigation */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Service Card */
+        .service-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 1);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            animation: slideDown 0.4s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        /* Button Effects */
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-premium:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Loading Animation */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Stats Section */
+        .stats-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+        
+        .stats-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        /* Price Tag */
+        .price-tag {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(253, 160, 133, 0.4);
+        }
+        
+        /* Category Pills */
+        .category-pill {
+            display: inline-block;
+            padding: 10px 25px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .category-pill:hover,
+        .category-pill.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Pulse Animation */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.8;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-12 h-12 premium-gradient rounded-lg flex items-center justify-center">
+                        <i class="fas fa-couch text-white text-2xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold font-display bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Luxe Mebel</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-purple-600 font-semibold transition">Bosh sahifa</a>
+                    <a href="#catalog" class="text-gray-700 hover:text-purple-600 font-semibold transition">Katalog</a>
+                    <a href="#services" class="text-gray-700 hover:text-purple-600 font-semibold transition">Xizmatlar</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-purple-600 font-semibold transition">Galereya</a>
+                    <a href="#about" class="text-gray-700 hover:text-purple-600 font-semibold transition">Biz haqimizda</a>
+                    <a href="#contact" class="text-gray-700 hover:text-purple-600 font-semibold transition">Aloqa</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 hover:bg-gray-100 rounded-full transition">
+                        <i class="fas fa-shopping-cart text-xl text-gray-700"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button onclick="openOrderModal()" class="btn-premium px-6 py-3 premium-gradient text-white rounded-full font-semibold hover:shadow-lg transition">
+                        <i class="fas fa-phone-alt mr-2"></i>Buyurtma berish
+                    </button>
+                    <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-purple-600 font-semibold">Bosh sahifa</a>
+                <a href="#catalog" class="block py-2 text-gray-700 hover:text-purple-600 font-semibold">Katalog</a>
+                <a href="#services" class="block py-2 text-gray-700 hover:text-purple-600 font-semibold">Xizmatlar</a>
+                <a href="#gallery" class="block py-2 text-gray-700 hover:text-purple-600 font-semibold">Galereya</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-purple-600 font-semibold">Biz haqimizda</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-purple-600 font-semibold">Aloqa</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center pt-20 relative">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white animate__animated animate__fadeInLeft">
+                    <h1 class="text-6xl md:text-7xl font-bold font-display mb-6 leading-tight">
+                        Premium Mebel <br/>
+                        <span class="gold-gradient bg-clip-text text-transparent">Sizning uyingiz uchun</span>
+                    </h1>
+                    <p class="text-xl mb-8 text-gray-200 leading-relaxed">
+                        Yevropa sifatidagi mebel mahsulotlari. Zamonaviy dizayn, yuqori sifat va arzon narxlar. 
+                        O'zbekistondagi eng yaxshi mebel kolleksiyasi.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="openOrderModal()" class="btn-premium px-8 py-4 gold-gradient text-white rounded-full font-bold text-lg hover:shadow-2xl transition transform hover:scale-105">
+                            <i class="fas fa-shopping-bag mr-2"></i>Hoziroq buyurtma bering
+                        </button>
+                        <button onclick="scrollToSection('catalog')" class="px-8 py-4 bg-white text-purple-600 rounded-full font-bold text-lg hover:shadow-2xl transition transform hover:scale-105">
+                            <i class="fas fa-th-large mr-2"></i>Katalog ko'rish
+                        </button>
+                    </div>
+                    
+                    <div class="mt-12 grid grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2 counter" data-target="2500">0</div>
+                            <div class="text-gray-300">Mijozlar</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2 counter" data-target="500">0</div>
+                            <div class="text-gray-300">Mahsulotlar</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold mb-2 counter" data-target="15">0</div>
+                            <div class="text-gray-300">Yillik tajriba</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate__animated animate__fadeInRight float-animation">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800" alt="Premium Furniture" class="rounded-3xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold font-display mb-4">Mebel kategoriyalari</h2>
+                <p class="text-xl text-gray-600">Sizning ehtiyojlaringiz uchun eng yaxshi tanlov</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <span class="category-pill active" onclick="filterProducts('all')">
+                    <i class="fas fa-border-all mr-2"></i>Hammasi
+                </span>
+                <span class="category-pill" onclick="filterProducts('yotoqxona')">
+                    <i class="fas fa-bed mr-2"></i>Yotoqxona
+                </span>
+                <span class="category-pill" onclick="filterProducts('mehmonxona')">
+                    <i class="fas fa-couch mr-2"></i>Mehmonxona
+                </span>
+                <span class="category-pill" onclick="filterProducts('oshxona')">
+                    <i class="fas fa-utensils mr-2"></i>Oshxona
+                </span>
+                <span class="category-pill" onclick="filterProducts('ishxona')">
+                    <i class="fas fa-briefcase mr-2"></i>Ishxona
+                </span>
+                <span class="category-pill" onclick="filterProducts('bolalar')">
+                    <i class="fas fa-child mr-2"></i>Bolalar
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold font-display mb-4">Premium Mahsulotlar Katalogi</h2>
+                <p class="text-xl text-gray-600">Eng yangi va zamonaviy mebel to'plami</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8" id="productGrid">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="mehmonxona">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=400" alt="Divan" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            -25%
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">Mehmonxona</div>
+                        <h3 class="text-xl font-bold mb-2">Zamonaviy Divan</h3>
+                        <p class="text-gray-600 mb-4">Premium sifatli qoplama, yumshoq va qulay</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-purple-600">12,500,000</span>
+                                <span class="text-sm text-gray-500 line-through ml-2">16,000,000</span>
+                                <div class="text-sm text-gray-600">so'm</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openOrderModal('Zamonaviy Divan')" class="flex-1 premium-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Buyurtma
+                            </button>
+                            <button class="p-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="yotoqxona">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400" alt="Karavot" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            Yangi
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">Yotoqxona</div>
+                        <h3 class="text-xl font-bold mb-2">Lux Karavot</h3>
+                        <p class="text-gray-600 mb-4">Ortopedik matras bilan to'liq to'plam</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-purple-600">18,000,000</span>
+                                <div class="text-sm text-gray-600">so'm</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openOrderModal('Lux Karavot')" class="flex-1 premium-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Buyurtma
+                            </button>
+                            <button class="p-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="oshxona">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400" alt="Stol" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">Oshxona</div>
+                        <h3 class="text-xl font-bold mb-2">Oshxona Stoli</h3>
+                        <p class="text-gray-600 mb-4">6 kishilik, zamonaviy dizayn</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-purple-600">8,500,000</span>
+                                <div class="text-sm text-gray-600">so'm</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openOrderModal('Oshxona Stoli')" class="flex-1 premium-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Buyurtma
+                            </button>
+                            <button class="p-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="ishxona">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400" alt="Ish stoli" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">Ishxona</div>
+                        <h3 class="text-xl font-bold mb-2">Direktor Stoli</h3>
+                        <p class="text-gray-600 mb-4">Ergonomik, yuqori sifatli yog'och</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-purple-600">15,000,000</span>
+                                <div class="text-sm text-gray-600">so'm</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openOrderModal('Direktor Stoli')" class="flex-1 premium-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Buyurtma
+                            </button>
+                            <button class="p-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="bolalar">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400" alt="Bolalar karavoti" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            -15%
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">Bolalar</div>
+                        <h3 class="text-xl font-bold mb-2">Bolalar Karavoti</h3>
+                        <p class="text-gray-600 mb-4">Xavfsiz materiallar, rang-barang dizayn</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-purple-600">6,500,000</span>
+                                <span class="text-sm text-gray-500 line-through ml-2">7,500,000</span>
+                                <div class="text-sm text-gray-600">so'm</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openOrderModal('Bolalar Karavoti')" class="flex-1 premium-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Buyurtma
+                            </button>
+                            <button class="p-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="mehmonxona">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1506326426992-32b61983f2fd?w=400" alt="Kreslolar" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">Mehmonxona</div>
+                        <h3 class="text-xl font-bold mb-2">Premium Kreslo</h3>
+                        <p class="text-gray-600 mb-4">Yuqori sifatli teri qoplama</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-purple-600">4,500,000</span>
+                                <div class="text-sm text-gray-600">so'm</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openOrderModal('Premium Kreslo')" class="flex-1 premium-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Buyurtma
+                            </button>
+                            <button class="p-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="yotoqxona">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=400" alt="Shkaf" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">Yotoqxona</div>
+                        <h3 class="text-xl font-bold mb-2">Garderob Shkaf</h3>
+                        <p class="text-gray-600 mb-4">Katta hajmli, oynali eshiklar</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-purple-600">22,000,000</span>
+                                <div class="text-sm text-gray-600">so'm</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openOrderModal('Garderob Shkaf')" class="flex-1 premium-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Buyurtma
+                            </button>
+                            <button class="p-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden" data-category="oshxona">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1565183997392-2f6f122e5912?w=400" alt="Bufet" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            Hit
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-purple-600 font-semibold mb-2">Oshxona</div>
+                        <h3 class="text-xl font-bold mb-2">Oshxona Garnituri</h3>
+                        <p class="text-gray-600 mb-4">To'liq to'plam, zamonaviy dizayn</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-purple-600">35,000,000</span>
+                                <div class="text-sm text-gray-600">so'm</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openOrderModal('Oshxona Garnituri')" class="flex-1 premium-gradient text-white py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Buyurtma
+                            </button>
+                            <button class="p-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-600 hover:text-white transition">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button onclick="scrollToSection('contact')" class="btn-premium px-8 py-4 premium-gradient text-white rounded-full font-bold text-lg hover:shadow-2xl transition">
+                    <i class="fas fa-eye mr-2"></i>Barcha mahsulotlarni ko'rish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold font-display mb-4">Bizning Xizmatlarimiz</h2>
+                <p class="text-xl text-gray-600">Premium sifat va professional yondashuv</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 premium-gradient rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-truck text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Bepul Yetkazib Berish</h3>
+                    <p class="text-gray-600 mb-4">Toshkent bo'ylab bepul va tez yetkazib berish xizmati. 24 soat ichida yetkazamiz.</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Toshkent shahri - bepul</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Viloyatlar - arzon narxda</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Xavfsiz tashish</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 gold-gradient rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tools text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Professional Yig'ish</h3>
+                    <p class="text-gray-600 mb-4">Malakali ustalarimiz mebelingizni sifatli qilib yig'ib berishadi.</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Tajribali ustalar</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Tez va sifatli</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Kafolat bilan</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 premium-gradient rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-paint-brush text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Maxsus Dizayn</h3>
+                    <p class="text-gray-600 mb-4">O'lchamga buyurtma qilib, o'zingizga mos dizayn tanlang.</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>3D visualizatsiya</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Bepul konsultatsiya</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Individual yondashuv</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 gold-gradient rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Kafolat</h3>
+                    <p class="text-gray-600 mb-4">Barcha mahsulotlarimizga 5 yilgacha kafolat beramiz.</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>5 yillik kafolat</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Bepul ta'mirlash</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Qismlarni almashtirish</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 premium-gradient rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-credit-card text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Bo'lib To'lash</h3>
+                    <p class="text-gray-600 mb-4">12 oygacha bo'lib to'lash imkoniyati, foizsiz.</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Foizsiz kredit</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>12 oygacha</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Tez rasmiylashtirish</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 gold-gradient rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-headset text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">24/7 Yordam</h3>
+                    <p class="text-gray-600 mb-4">Doimo aloqada, sizning savollaringizga javob beramiz.</p>
+                    <ul class="text-left space-y-2 text-gray-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Online chat</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Telefon qo'llab-quvvatlash</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Telegram bot</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold font-display mb-4">Bizning Ishlarimiz</h2>
+                <p class="text-xl text-gray-600">Mijozlarimizning baxtli uylaridan lavhalar</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600" alt="Gallery 1" class="w-full h-80 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">Zamonaviy Mehmonxona</h3>
+                            <p class="text-sm">Premium dizayn, maksimal qulaylik</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1616137466211-f939a420be84?w=600" alt="Gallery 2" class="w-full h-80 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">Lux Yotoqxona</h3>
+                            <p class="text-sm">Tinchlik va osoyishtalik maskani</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=600" alt="Gallery 3" class="w-full h-80 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">Funksional Oshxona</h3>
+                            <p class="text-sm">Zamonaviy va qulay</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600" alt="Gallery 4" class="w-full h-80 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">Ishxona Interyeri</h3>
+                            <p class="text-sm">Professional muhit</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=600" alt="Gallery 5" class="w-full h-80 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">Qiziqarli Bolalar Xonasi</h3>
+                            <p class="text-sm">Rang-barang va xavfsiz</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600" alt="Gallery 6" class="w-full h-80 object-cover">
+                    <div class="gallery-overlay">
+                        <div class="text-white">
+                            <h3 class="text-xl font-bold mb-2">Klassik Stil</h3>
+                            <p class="text-sm">Nafis va zamonaviy uyg'unlik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-bg py-20 relative">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-4 gap-8 text-center text-white">
+                <div>
+                    <i class="fas fa-users text-5xl mb-4"></i>
+                    <div class="counter text-5xl font-bold mb-2" data-target="2500">0</div>
+                    <div class="text-xl">Baxtli Mijozlar</div>
+                </div>
+                <div>
+                    <i class="fas fa-box text-5xl mb-4"></i>
+                    <div class="counter text-5xl font-bold mb-2" data-target="500">0</div>
+                    <div class="text-xl">Mahsulot Turlari</div>
+                </div>
+                <div>
+                    <i class="fas fa-award text-5xl mb-4"></i>
+                    <div class="counter text-5xl font-bold mb-2" data-target="15">0</div>
+                    <div class="text-xl">Yillik Tajriba</div>
+                </div>
+                <div>
+                    <i class="fas fa-star text-5xl mb-4"></i>
+                    <div class="counter text-5xl font-bold mb-2" data-target="98">0</div>
+                    <div class="text-xl">Mijoz Mamnuniyati %</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold font-display mb-4">Mijozlar Fikrlari</h2>
+                <p class="text-xl text-gray-600">Bizni tanlaganlar nima deyishadi</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Jamshid Karimov</h4>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Juda sifatli mebel! Xizmat ko'rsatish a'lo darajada. Butun uyimni shu yerdan jihozladim. Hammaga tavsiya qilaman!"</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Madina Rahimova</h4>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Zamonaviy dizayn, qulay narxlar va professional yondashuv. Mebellar juda chiroyli va sifatli. Rahmat!"</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/86.jpg" alt="Client" class="w-16 h-16 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg">Sardor Aliyev</h4>
+                            <div class="text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Ofisimizni jihozlash uchun ajoyib variant topdik. Sifat va narx nisbati zo'r. Xizmat ham juda yaxshi!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-5xl font-bold font-display mb-6">Biz Haqimizda</h2>
+                    <p class="text-xl text-gray-600 mb-6 leading-relaxed">
+                        Luxe Mebel - O'zbekistondagi eng yirik va ishonchli mebel brendlaridan biri. 
+                        15 yildan ortiq tajriba bilan mijozlarimizga premium sifatli mahsulotlar va 
+                        professional xizmat ko'rsatamiz.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-2xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Yevropa Sifati</h4>
+                                <p class="text-gray-600">Barcha mahsulotlarimiz xalqaro standartlarga javob beradi</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-2xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Ekologik Materiallar</h4>
+                                <p class="text-gray-600">Faqat tabiiy va xavfsiz materiallardan foydalanish</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-2xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Individual Yondashuv</h4>
+                                <p class="text-gray-600">Har bir mijoz uchun maxsus dizayn va echim</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1556912167-f556f1f39faa?w=400" alt="About" class="rounded-2xl shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400" alt="About" class="rounded-2xl shadow-lg mt-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-purple-100 to-pink-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold font-display mb-4">Biz Bilan Bog'laning</h2>
+                <p class="text-xl text-gray-600">Savollaringiz bo'lsa yoki buyurtma bermoqchi bo'lsangiz</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <h3 class="text-3xl font-bold mb-6">Tez Aloqa</h3>
+                    <form onsubmit="submitOrder(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Ismingiz *</label>
+                            <input type="text" id="contactName" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-600 focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Telefon raqamingiz *</label>
+                            <input type="tel" id="contactPhone" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-600 focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Mahsulot / Xizmat</label>
+                            <select id="contactProduct" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-600 focus:outline-none transition">
+                                <option>Mehmonxona mebeli</option>
+                                <option>Yotoqxona mebeli</option>
+                                <option>Oshxona mebeli</option>
+                                <option>Ishxona mebeli</option>
+                                <option>Bolalar mebeli</option>
+                                <option>Maxsus buyurtma</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Xabar</label>
+                            <textarea id="contactMessage" rows="4" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-600 focus:outline-none transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-premium premium-gradient text-white py-4 rounded-lg font-bold text-lg hover:shadow-xl transition">
+                            <i class="fas fa-paper-plane mr-2"></i>Yuborish
+                        </button>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+                        <h3 class="text-2xl font-bold mb-6">Aloqa Ma'lumotlari</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 premium-gradient rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Manzil</h4>
+                                    <p class="text-gray-600">Toshkent sh., Chilonzor tumani, Bunyodkor ko'chasi 12</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Telefon</h4>
+                                    <p class="text-gray-600">+998 90 123 45 67</p>
+                                    <p class="text-gray-600">+998 91 234 56 78</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 premium-gradient rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Email</h4>
+                                    <p class="text-gray-600">info@luxemebel.uz</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center mr-4">
+                                    <i class="fab fa-telegram text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Telegram</h4>
+                                    <p class="text-gray-600">@luxemebel_uz</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold mb-6">Ish Vaqti</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Dushanba - Shanba:</span>
+                                <span class="text-gray-600">09:00 - 20:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Yakshanba:</span>
+                                <span class="text-gray-600">10:00 - 18:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 flex justify-center space-x-4">
+                        <a href="#" class="w-12 h-12 premium-gradient rounded-full flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 premium-gradient rounded-full flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 gold-gradient rounded-full flex items-center justify-center text-white hover:shadow-lg transition transform hover:scale-110">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="premium-gradient text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 font-display">Luxe Mebel</h3>
+                    <p class="text-gray-200 mb-4">Premium mebel va professional xizmatlar. Sizning uyingizni yanada go'zallashtiring.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Tez Havolalar</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-200 hover:text-white transition">Bosh sahifa</a></li>
+                        <li><a href="#catalog" class="text-gray-200 hover:text-white transition">Katalog</a></li>
+                        <li><a href="#services" class="text-gray-200 hover:text-white transition">Xizmatlar</a></li>
+                        <li><a href="#gallery" class="text-gray-200 hover:text-white transition">Galereya</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Kategoriyalar</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-200 hover:text-white transition">Mehmonxona</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition">Yotoqxona</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition">Oshxona</a></li>
+                        <li><a href="#" class="text-gray-200 hover:text-white transition">Bolalar</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Yangiliklar</h4>
+                    <p class="text-gray-200 mb-4">Yangiliklardan birinchi bo'lib xabardor bo'ling</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email manzilingiz" class="flex-1 px-4 py-2 rounded-l-lg focus:outline-none text-gray-800">
+                        <button class="px-4 py-2 gold-gradient rounded-r-lg font-bold hover:shadow-lg transition">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 pt-8 text-center text-gray-200">
+                <p>&copy; 2024 Luxe Mebel. Barcha huquqlar himoyalangan. | Yaratildi <i class="fas fa-heart text-red-400"></i> bilan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="fixed bottom-8 right-8 w-14 h-14 premium-gradient text-white rounded-full shadow-lg hover:shadow-2xl transition transform hover:scale-110 hidden z-50">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="premium-gradient text-white p-6 rounded-t-2xl">
+                <span class="close text-white" onclick="closeOrderModal()">&times;</span>
+                <h2 class="text-3xl font-bold font-display">Buyurtma Berish</h2>
+                <p class="text-gray-100 mt-2">Ma'lumotlaringizni qoldiring, biz tez orada aloqaga chiqamiz</p>
+            </div>
+            
+            <form onsubmit="submitOrder(event)" class="p-8">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Ismingiz *</label>
+                        <input type="text" id="orderName" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-600 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Telefon raqamingiz *</label>
+                        <input type="tel" id="orderPhone" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-600 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Mahsulot</label>
+                        <input type="text" id="orderProduct" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-600 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Qo'shimcha ma'lumot</label>
+                        <textarea id="orderMessage" rows="4" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-600 focus:outline-none transition"></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-premium premium-gradient text-white py-4 rounded-lg font-bold text-lg hover:shadow-xl transition">
+                        <i class="fas fa-check-circle mr-2"></i>Buyurtma Yuborish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="successNotification" class="fixed top-24 right-8 bg-green-500 text-white px-6 py-4 rounded-lg shadow-xl hidden z-50 animate__animated animate__fadeInRight">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle text-2xl mr-3"></i>
+            <div>
+                <h4 class="font-bold">Muvaffaqiyatli!</h4>
+                <p>Buyurtmangiz qabul qilindi. Tez orada aloqaga chiqamiz.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+            
+            // Scroll to Top Button
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                scrollTop.classList.remove('hidden');
+            } else {
+                scrollTop.classList.add('hidden');
+            }
+        });
+
+        // Scroll to Top
+        document.getElementById('scrollTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        let animated = false;
+
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        window.addEventListener('scroll', function() {
+            const statsSection = document.querySelector('.stats-bg');
+            if (statsSection && !animated) {
+                const rect = statsSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom >= 0) {
+                    animateCounters();
+                    animated = true;
+                }
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Scroll to Section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Product Filter
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const pills = document.querySelectorAll('.category-pill');
+            
+            pills.forEach(pill => pill.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            products.forEach(product => {
+                if (category === 'all' || product.getAttribute('data-category') === category) {
+                    product.style.display = 'block';
+                    product.classList.add('animate__animated', 'animate__fadeIn');
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // Order Modal
+        function openOrderModal(productName = '') {
+            const modal = document.getElementById('orderModal');
+            const productInput = document.getElementById('orderProduct');
+            if (productName) {
+                productInput.value = productName;
+            }
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Analytics - Track Modal Open
+            trackEvent('modal_open', { product: productName });
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                closeOrderModal();
+            }
+        }
+
+        // Form Submission - Telegram Integration
+        async function submitOrder(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('orderName')?.value || document.getElementById('contactName')?.value;
+            const phone = document.getElementById('orderPhone')?.value || document.getElementById('contactPhone')?.value;
+            const product = document.getElementById('orderProduct')?.value || document.getElementById('contactProduct')?.value;
+            const message = document.getElementById('orderMessage')?.value || document.getElementById('contactMessage')?.value;
+            
+            // Telegram Bot Configuration
+            const TELEGRAM_BOT_TOKEN = '7891011121:AAHexample_token_replace_with_real'; // Replace with your bot token
+            const TELEGRAM_CHAT_ID = '123456789'; // Replace with your chat ID
+            
+            // Create message
+            const telegramMessage = `
+🔔 YANGI BUYURTMA!
+
+👤 Mijoz: ${name}
+📱 Telefon: ${phone}
+🛋 Mahsulot: ${product}
+💬 Xabar: ${message || 'Yo\'q'}
+
+⏰ Vaqt: ${new Date().toLocaleString('uz-UZ')}
+            `;
+            
+            // Send to Telegram
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: telegramMessage,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                if (response.ok) {
+                    showSuccessNotification();
+                    closeOrderModal();
+                    
+                    // Reset form
+                    event.target.reset();
+                    
+                    // Analytics - Track Conversion
+                    trackEvent('order_submitted', {
+                        product: product,
+                        phone: phone
+                    });
+                    
+                    // Save to Local Storage for CRM
+                    saveToLocalCRM({ name, phone, product, message, date: new Date().toISOString() });
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Xatolik yuz berdi. Iltimos, qayta urinib ko\'ring yoki telefon orqali bog\'laning.');
+            }
+        }
+
+        // Success Notification
+        function showSuccessNotification() {
+            const notification = document.getElementById('successNotification');
+            notification.classList.remove('hidden');
+            
+            setTimeout(() => {
+                notification.classList.add('hidden');
+            }, 5000);
+        }
+
+        // CRM - Local Storage
+        function saveToLocalCRM(orderData) {
+            let orders = JSON.parse(localStorage.getItem('luxe_mebel_orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('luxe_mebel_orders', JSON.stringify(orders));
+            
+            // Update statistics
+            updateStatistics();
+        }
+
+        // Analytics & Statistics
+        function trackEvent(eventName, eventData = {}) {
+            // Save to localStorage
+            let analytics = JSON.parse(localStorage.getItem('luxe_mebel_analytics') || '[]');
+            analytics.push({
+                event: eventName,
+                data: eventData,
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                page: window.location.pathname
+            });
+            localStorage.setItem('luxe_mebel_analytics', JSON.stringify(analytics));
+            
+            // Google Analytics Integration (if available)
+            if (typeof gtag !== 'undefined') {
+                gtag('event', eventName, eventData);
+            }
+            
+            // Facebook Pixel (if available)
+            if (typeof fbq !== 'undefined') {
+                fbq('track', eventName, eventData);
+            }
+        }
+
+        // Page View Tracking
+        trackEvent('page_view', {
+            page: window.location.pathname,
+            referrer: document.referrer
+        });
+
+        // Click Tracking
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' || e.target.closest('a')) {
+                const link = e.target.tagName === 'A' ? e.target : e.target.closest('a');
+                trackEvent('link_click', {
+                    url: link.href,
+                    text: link.textContent
+                });
+            }
+        });
+
+        // Statistics Dashboard (for admin)
+        function updateStatistics() {
+            const orders = JSON.parse(localStorage.getItem('luxe_mebel_orders') || '[]');
+            const analytics = JSON.parse(localStorage.getItem('luxe_mebel_analytics') || '[]');
+            
+            console.log('=== LUXE MEBEL STATISTIKA ===');
+            console.log('Jami buyurtmalar:', orders.length);
+            console.log('Jami hodisalar:', analytics.length);
+            console.log('Oxirgi 10 buyurtma:', orders.slice(-10));
+            
+            // Calculate conversion rate
+            const pageViews = analytics.filter(a => a.event === 'page_view').length;
+            const orderSubmits = analytics.filter(a => a.event === 'order_submitted').length;
+            const conversionRate = pageViews > 0 ? ((orderSubmits / pageViews) * 100).toFixed(2) : 0;
+            
+            console.log('Konversiya darajasi:', conversionRate + '%');
+        }
+
+        // View Statistics (call in browser console)
+        window.viewStats = function() {
+            updateStatistics();
+            
+            const orders = JSON.parse(localStorage.getItem('luxe_mebel_orders') || '[]');
+            const analytics = JSON.parse(localStorage.getItem('luxe_mebel_analytics') || '[]');
+            
+            return {
+                orders: orders,
+                analytics: analytics,
+                totalOrders: orders.length,
+                totalEvents: analytics.length
+            };
+        };
+
+        // Clear Statistics
+        window.clearStats = function() {
+            if (confirm('Barcha statistikani o\'chirmoqchimisiz?')) {
+                localStorage.removeItem('luxe_mebel_orders');
+                localStorage.removeItem('luxe_mebel_analytics');
+                console.log('Statistika tozalandi');
+            }
+        };
+
+        // Smooth Scroll for Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Fade In Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.product-card, .service-card, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add to Cart Animation
+        let cart = [];
+        
+        function addToCart(productName, price) {
+            cart.push({ product: productName, price: price });
+            updateCartBadge();
+            
+            // Track event
+            trackEvent('add_to_cart', {
+                product: productName,
+                price: price
+            });
+            
+            // Show notification
+            showNotification(`${productName} savatga qo'shildi!`);
+        }
+
+        function updateCartBadge() {
+            const badge = document.querySelector('.notification-badge');
+            if (badge) {
+                badge.textContent = cart.length;
+            }
+        }
+
+        function showNotification(message) {
+            // Create temporary notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 right-8 bg-green-500 text-white px-6 py-4 rounded-lg shadow-xl z-50 animate__animated animate__fadeInRight';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle text-2xl mr-3"></i>
+                    <p>${message}</p>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('animate__fadeOutRight');
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Initialize
+        console.log('Luxe Mebel - Premium Furniture Website Loaded');
+        console.log('Statistikani ko\'rish uchun: viewStats()');
+        console.log('Statistikani tozalash uchun: clearStats()');
+    </script>
+</body>
+</html>
